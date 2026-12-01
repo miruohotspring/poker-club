@@ -1,13 +1,17 @@
 terraform {
-  required_version = ">= 1.5.0"
+  required_version = ">= 1.10.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 4.0"
     }
   }
-  backend "local" {
-    path = "./terraform.tfstate"
+  backend "s3" {
+    bucket       = "web-app-template-tfstate-dev"
+    key          = "apps/poker-club/terraform.tfstate"
+    region       = "ap-northeast-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 
