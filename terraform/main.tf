@@ -122,19 +122,6 @@ resource "aws_iam_role_policy_attachment" "nextauth_dynamodb_role_attach" {
   policy_arn = aws_iam_policy.nextauth_dynamodb_policy.arn
 }
 
-resource "aws_iam_user" "nextauth_dynamodb_user" {
-  name = "poker_club_nextauth_user"
-}
-
-resource "aws_iam_user_policy_attachment" "nextauth_dynamodb_user_attach" {
-  user       = aws_iam_user.nextauth_dynamodb_user.name
-  policy_arn = aws_iam_policy.nextauth_dynamodb_policy.arn
-}
-
-resource "aws_iam_access_key" "nextauth_dynamodb_user_key" {
-  user = aws_iam_user.nextauth_dynamodb_user.name
-}
-
 resource "aws_dynamodb_table" "poker_club" {
   name         = "poker-club"
   billing_mode = "PAY_PER_REQUEST"
