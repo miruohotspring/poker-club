@@ -67,22 +67,6 @@ resource "aws_dynamodb_table" "next_auth" {
   }
 }
 
-# IAM role for dynamodb access
-resource "aws_iam_role" "nextauth_dynamodb_role" {
-  name = "poker_club_dynamodb_role"
-  assume_role_policy = jsonencode({
-    "Version" : "2012-10-17",
-    "Statement" : [{
-      "Effect" : "Allow",
-      "Principal" : {
-        # Amplify Hostingは内部的にLambda関数を利用してNext.jsのサーバーサイドコードを動かす(らしい)
-        "Service" : "lambda.amazonaws.com"
-      },
-      "Action" : "sts:AssumeRole"
-    }]
-  })
-}
-
 # IAM policy for dynamodb access
 resource "aws_iam_policy" "nextauth_dynamodb_policy" {
   name        = "poker_club_dynamodb_policy"
@@ -115,11 +99,6 @@ resource "aws_iam_policy" "nextauth_dynamodb_policy" {
       }
     ]
   })
-}
-
-resource "aws_iam_role_policy_attachment" "nextauth_dynamodb_role_attach" {
-  role       = aws_iam_role.nextauth_dynamodb_role.name
-  policy_arn = aws_iam_policy.nextauth_dynamodb_policy.arn
 }
 
 resource "aws_dynamodb_table" "poker_club" {
